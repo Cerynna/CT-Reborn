@@ -1,0 +1,53 @@
+name: Release
+
+# Only version tags publish. A bare "tags: '**'" would fire a real Wago upload
+# and a public GitHub Release on any throwaway tag (test, backup, wip).
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+*'
+
+# The packager creates the GitHub Release, which needs write access.
+# (Equivalent to setting Settings -> Actions -> Workflow permissions to
+# read-write; without either you get "Resource not accessible by integration".)
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # Full history is required: the packager builds the changelog from
+          # the commits since the previous tag.
+          fetch-depth: 0
+
+      # Without this, a missing id or token is a SILENT no-op: the packager
+      # returns 0, the run goes green, the GitHub Release is created, and
+      # nothing is ever uploaded to Wago. Fail loudly instead.
+      - name: Preflight - Wago publishing is actually configured
+        env:
+          WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+        run: |
+          if ! grep -q '^## X-Wago-ID:' CT-Reborn.toc; then
+            echo "::error::CT-Reborn.toc has no '## X-Wago-ID:' line (it must start at column 0, not be commented out). Nothing would be uploaded to Wago."
+            exit 1
+          fi
+          if [ -z "$WAGO_API_TOKEN" ]; then
+            echo "::error::The WAGO_API_TOKEN secret is empty or missing. Create it at Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Package and publish
+        uses: BigWigsMods/packager@v2
+        env:
+          # Provided automatically by Actions — do NOT add this as a secret.
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+          WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+        with:
+          # No args needed: the Wago project id comes from "## X-Wago-ID:" in
+          # the TOC, and the game flavor from "## Interface:".
+          # pandoc is only used for WoWInterface uploads.
+          pandoc: false

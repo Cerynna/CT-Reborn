@@ -1,0 +1,14 @@
+# Packager output
+.release/
+*.zip
+
+# Local tooling
+node_modules/
+package-lock.json
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*~

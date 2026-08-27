@@ -1,0 +1,26 @@
+# BigWigsMods/packager build description.
+# YAML: indent with SPACES only — a tab makes the parser read this file wrong
+# without ever telling you.
+
+package-as: CT-Reborn
+
+# No embedded libraries, so there is nothing to strip into a "nolib" build.
+enable-nolib-creation: no
+
+# The addon ships a single CT-Reborn.toc carrying "## Interface: 50504, 50503".
+# The packager derives the game flavor from the 505xx range on its own
+# (505xx -> mists -> the "mop" flavor on Wago), so neither per-flavor TOC files
+# nor the -g flag are needed.
+enable-toc-creation: no
+
+# Repository plumbing that has no business inside the zip.
+# (Dotfiles are dropped automatically, but being explicit costs nothing.)
+ignore:
+  - .github
+  - .gitignore
+  - .pkgmeta
+
+# No manual-changelog on purpose: the packager then generates release notes
+# from the commit messages since the previous tag. A committed CHANGELOG.md
+# would be sent WHOLE as the release note every single time — the packager
+# never splits it per version.

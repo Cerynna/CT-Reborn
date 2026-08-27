@@ -1,0 +1,24 @@
+## Interface: 50504, 50503
+## Title: CT-Reborn
+## Notes: Configurable floating combat text. Spiritual successor to xCT+.
+## Notes-frFR: Texte de combat flottant configurable. Successeur spirituel de xCT+.
+## Author: Cerynna
+## Version: @project-version@
+## SavedVariables: CTRebornDB
+## OptionalDeps: LibSharedMedia-3.0
+## IconTexture: Interface\Icons\Ability_Warrior_Rampage
+## X-License: MIT
+## X-Category: Combat
+## Category-enUS: Combat
+## Category-frFR: Combat
+
+# Fill these in once the GitHub repo and the Wago project exist:
+# ## X-Website: https://github.com/<user>/CT-Reborn
+# ## X-Wago-ID: <8-character id from your Wago developer dashboard>
+
+Core.lua
+Locale.lua
+Frames.lua
+Combat.lua
+Events.lua
+Options.lua
