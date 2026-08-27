@@ -19,6 +19,9 @@ ignore:
   - .github
   - .gitignore
   - .pkgmeta
+  # Store artwork: useful in the repo, dead weight inside the game folder.
+  - logo.jpg
+  - logo.svg
 
 # No manual-changelog on purpose: the packager then generates release notes
 # from the commit messages since the previous tag. A committed CHANGELOG.md

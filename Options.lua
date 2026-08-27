@@ -656,6 +656,12 @@ local function BuildGlobalPage(child)
     function() return D().showVehicle end,
     function(v) D().showVehicle = v end, true))
 
+  add(NewHeader(child, L["Minimap"]))
+  add(NewCheck(child, L["Show the minimap button"],
+    function() return not D().minimap.hide end,
+    function(v) D().minimap.hide = not v; ns:UpdateMinimapButton() end, true))
+  add(NewText(child, L["Left click opens the options, right click locks or unlocks the frames, and dragging moves the button around the ring."]))
+
   return w
 end
 

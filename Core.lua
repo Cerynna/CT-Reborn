@@ -16,13 +16,22 @@ local mmax, mmin = math.max, math.min
 -- Version, read from the TOC so it always matches what was packaged.
 --------------------------------------------------------------------------------
 local GetMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or _G.GetAddOnMetadata
+
+-- Shown when running straight from the git working copy, where the TOC still
+-- holds the packager's substitution token. Bump it alongside the release tag;
+-- packaged builds never read it.
+local DEV_VERSION = "1.1.0"
+
 do
   local v = GetMeta and GetMeta(ADDON, "Version")
-  -- An unpackaged working copy still carries the packager's substitution
-  -- token, which contains "@" and is not a version. (Spelling the token out
-  -- here would get it substituted too.)
-  if not v or v == "" or v:find("@", 1, true) then v = "dev" end
-  ns.version = v
+  -- The token contains "@" and is not a version. (Spelling it out here would
+  -- get it substituted too.)
+  if not v or v == "" or v:find("@", 1, true) then
+    v = DEV_VERSION .. "-dev"
+  end
+  -- The packager writes the tag verbatim, so "v1.0.0" arrives with its "v".
+  -- Strip it here and let the UI own the prefix, otherwise it reads "vv1.0.0".
+  ns.version = (v:gsub("^[vV]", ""))
 end
 
 --------------------------------------------------------------------------------
@@ -345,6 +354,12 @@ ns.defaults = {
     quality  = 1, -- 0 poor, 1 common, 2 uncommon, ...
   },
 
+  -- Minimap button. The angle is where it sits on the ring, in degrees.
+  minimap = {
+    hide  = false,
+    angle = 202,
+  },
+
   frames = {
     outgoing = frameDefaults{ x =  280, y =  -40, width = 220, height = 300, justify = "LEFT",   iconSide = "RIGHT" },
     critical = frameDefaults{ x =  280, y =  240, width = 220, height = 140, justify = "LEFT",   iconSide = "RIGHT", fontSize = 26 },
@@ -436,6 +451,7 @@ local function Sanitize(db)
   db.damageThreshold = clamp(db.damageThreshold, 0, 1000000, 0)
   db.healThreshold   = clamp(db.healThreshold, 0, 1000000, 0)
   db.general.lowHealthPct = clamp(db.general.lowHealthPct, 5, 90, 35)
+  db.minimap.angle        = clamp(db.minimap.angle, 0, 360, 202)
   db.power.threshold      = clamp(db.power.threshold, 1, 5000, 1)
   db.loot.quality         = clamp(db.loot.quality, 0, 5, 1)
 end
@@ -650,6 +666,7 @@ boot:SetScript("OnEvent", function(self, event, arg1)
     ns:ApplyBlizzardFCT()
     ns:InitCombat()
     ns:InitEvents()
+    ns:InitMinimap()
 
     if ns.firstRun then
       ns.Print(format(L["Welcome! Type %s to open the options."], "|cffffd100/ctr|r"))

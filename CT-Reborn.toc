@@ -19,4 +19,5 @@ Locale.lua
 Frames.lua
 Combat.lua
 Events.lua
+Minimap.lua
 Options.lua

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#182031"/>
+      <stop offset="55%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#07090e"/>
+    </linearGradient>
+
+    <radialGradient id="glow" cx="0.5" cy="0.46" r="0.5">
+      <stop offset="0%" stop-color="#ff8a2b" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#ff8a2b" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ff8a2b" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="streak" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#5bc8ff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#5bc8ff" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <clipPath id="round">
+      <rect x="0" y="0" width="512" height="512" rx="104" ry="104"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <rect width="512" height="512" fill="url(#glow)"/>
+
+    <!-- upward motion streaks, kept clear of the wordmark band -->
+    <g opacity="0.45">
+      <rect x="88"  y="96"  width="3" height="120" rx="1.5" fill="url(#streak)"/>
+      <rect x="132" y="150" width="3" height="86"  rx="1.5" fill="url(#streak)"/>
+      <rect x="380" y="112" width="3" height="130" rx="1.5" fill="url(#streak)"/>
+      <rect x="424" y="168" width="3" height="80"  rx="1.5" fill="url(#streak)"/>
+    </g>
+
+    <g font-family="Arial Black, Arial Bold, Arial, Helvetica, sans-serif" font-weight="900" text-anchor="middle">
+      <!-- older lines, further up and fading out as they scroll away -->
+      <text x="112" y="150" font-size="38" fill="#8fa3bd" opacity="0.45">421</text>
+      <text x="404" y="182" font-size="48" fill="#5bc8ff" opacity="0.75">1.2K</text>
+
+      <!-- the hero: a crit, dead centre -->
+      <text x="256" y="312" font-size="138" fill="#ff8a2b">8.4K</text>
+      <text x="256" y="312" font-size="138" fill="none" stroke="#ffd27a" stroke-width="2" opacity="0.55">8.4K</text>
+    </g>
+
+    <!-- wordmark band, with clear air above it -->
+    <rect x="150" y="366" width="212" height="3" rx="1.5" fill="#5bc8ff" opacity="0.85"/>
+    <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+      <text x="256" y="412" font-size="40" font-weight="bold" fill="#ffffff" letter-spacing="4">CT-REBORN</text>
+    </g>
+
+    <rect x="1.5" y="1.5" width="509" height="509" rx="102" ry="102"
+          fill="none" stroke="#5bc8ff" stroke-opacity="0.22" stroke-width="3"/>
+  </g>
+</svg>
