@@ -11,10 +11,8 @@
 ## X-Category: Combat
 ## Category-enUS: Combat
 ## Category-frFR: Combat
-
-# Fill these in once the GitHub repo and the Wago project exist:
-# ## X-Website: https://github.com/<user>/CT-Reborn
-# ## X-Wago-ID: <8-character id from your Wago developer dashboard>
+## X-Website: https://github.com/Cerynna/CT-Reborn
+## X-Wago-ID: EGPegRN1
 
 Core.lua
 Locale.lua
